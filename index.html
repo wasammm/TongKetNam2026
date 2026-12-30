@@ -97,6 +97,8 @@ ol b{font:700 23px/1.05 Handjet,"Be Vietnam Pro",sans-serif;display:block}
 #ban b{font:700 clamp(38px,11vw,84px)/1 Handjet,"Be Vietnam Pro",sans-serif;color:#ffe600;background:#d92a1f;padding:8px 20px 12px;box-shadow:0 0 0 4px var(--ink),0 0 0 8px #ffe600,0 0 0 12px var(--ink);animation:pop .3s steps(6)}
 #ban.big b{color:#fff}
 @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+#say b.nick{background:#ffe600;font-size:clamp(27px,8vw,40px);padding:7px 14px 9px;box-shadow:0 0 0 3px var(--ink),0 0 0 7px #ff4f9a,0 0 0 10px var(--ink);z-index:2}
+#say b.nick::after{display:none}
 @media(min-width:760px){#bar{max-width:868px;margin-inline:auto}#bar button{font-size:15px;padding:0 11px}#bar .nv{width:56px}#say b{font-size:26px}}
 @media(max-width:375px){#bar{gap:7px}#bar button{padding:0 6px;font-size:13.5px}#bar .nv{width:44px}}
 </style>
@@ -128,7 +130,7 @@ const TEAMS=[
 [3,'Nguyễn Thụy Hoài Tâm','Tổ phó Kinh doanh','f',1,'clip','Quân sư bảng việc','Trăm đầu việc đổ về, qua tay quân sư là thẳng hàng ngay lối.','Gạch đầu dòng tới đâu, rối tan tới đó.','Việc nào cũng có người lo, có ngày xong.']]},
 {n:'Đội Khách hàng',c:'#00829e',s:'office',d:'Gương mặt đầu tiên khách hàng gặp, và là lý do họ yên tâm ra về.',p:[
 [5,'Trương Thị Thuỳ Linh','Nhân viên giao dịch khách hàng','f',0,'bell','Đại sứ nụ cười','Khách bước vào còn cau mày, bước ra đã kịp chào tạm biệt.','Một nụ cười hạ nhiệt cả phòng chờ.','Thêm thật nhiều khách ra về với gương mặt tươi.'],
-[42,'Huỳnh Nguyễn Tường Vy','Nhân viên giao dịch khách hàng','f',4,'sun','Em út tỏa nắng','Thành viên mới nhất, trẻ nhất, vừa về tổ là quầy giao dịch rộn ràng hẳn lên.','Một câu "Dạ, em nghe!" là khách vui cả buổi.','Học thật nhanh, cười thật tươi, tự tin tỏa sáng.'],
+[42,'Huỳnh Nguyễn Tường Vy','Nhân viên giao dịch khách hàng','f',3,'sun','Em út tỏa nắng','Thành viên mới nhất, trẻ nhất, vừa về tổ là quầy giao dịch rộn ràng hẳn lên.','Một câu "Dạ, em nghe!" là khách vui cả buổi.','Học thật nhanh, cười thật tươi, tự tin tỏa sáng.'],
 [8,'Đỗ Ngọc Linh','Cán sự Quản lý khách hàng','f',1,'folder','Thủ thư trí nhớ vàng','Hồ sơ nằm sâu tới đâu cũng có đường quay về đúng ngăn.','Tìm hồ sơ nhanh hơn tìm chìa khóa xe.','Đưa kho hồ sơ lên bản số gọn gàng.'],
 [9,'Vũ Thị Tuyết Nhung','Cán sự Quản lý khách hàng','f',4,'shield','Vệ sĩ dữ liệu','Một con số lạc chỗ cũng khó lọt qua tấm khiên này.','Rà một lượt, dữ liệu sạch bong.','Bảo vệ dữ liệu khách hàng an toàn tuyệt đối.'],
 [4,'Nguyễn Thu Phương Đào','Chuyên viên năng lượng tái tạo','f',2,'solar','Người thu hoạch nắng','Người khác thấy nắng thì che ô, người này thấy nắng thì thấy kWh.','Nhìn mái nhà đoán ra tiềm năng.','Thêm nhiều mái nhà biết làm ra điện.'],
@@ -170,6 +172,50 @@ const TEAMS=[
 [38,'Trần Thành Long','Công nhân cắt điện thu nợ','m',1,'dragon','Rồng con giữ phố','Rồng này không phun lửa, chỉ mang giấy báo và lời chào.','Đi một vòng phố, ai cũng quen mặt.','Bay khắp địa bàn, chuyến nào cũng an toàn.'],
 [39,'Lê Tấn Phong','Công nhân cắt điện thu nợ','m',4,'kite','Cơn gió đầu ngõ','Tới nhanh như gió, mà để lại toàn thiện cảm.','Lộ trình sắp khéo, đi một mạch.','Đi ít vòng hơn, gặp được nhiều nhà hơn.'],
 [40,'Nguyễn Trường Trinh','Công nhân cắt điện thu nợ','m',3,'bulb','Người thắp đèn trở lại','Khoảnh khắc đáng nhớ nhất nghề: đèn sáng lại, cả nhà ồ lên.','Đóng điện xong, nụ cười sáng theo.','Mong năm mới chỉ toàn những lần bật sáng.']]}];
+/* Biệt danh bí mật: chỉ hiện khi bấm trúng nhân vật */
+const NICK={
+'Trương Thanh Nguyên':'Thuyền Trưởng Nguyên',
+'Nguyễn Văn Phát':'Phát Phát Tài',
+'Nguyễn Thụy Hoài Tâm':'Tâm Sổ Tay',
+'Trương Thị Thuỳ Linh':'Linh Cười Tươi',
+'Huỳnh Nguyễn Tường Vy':'Vy Kẹo Bông',
+'Đỗ Ngọc Linh':'Linh Thư Viện',
+'Vũ Thị Tuyết Nhung':'Nhung Bông Tuyết',
+'Nguyễn Thu Phương Đào':'Đào Mặt Trời',
+'Nguyễn Ngọc Thuận (Lớn)':'Anh Hai Thuận Đường',
+'Đỗ Thị Thùy Trang':'Trang Mát Tay',
+'Dương Tuấn Kiệt':'Conan Kiệt',
+'Quách Minh Toan':'Toan Tính Đúng',
+'Nguyễn Thị Én':'Én Mắt Tinh',
+'Nguyễn Văn Lư':'Lư Thuộc Đường',
+'Nguyễn Hoàng Đức':'Đức Đom Đóm',
+'Nguyễn Ngọc Thuận (Nhỏ)':'Thuận Bắt Sóng',
+'Lý Mạnh Khang':'Khang Săn Số',
+'Lâm Tịch Lái':'Bác Sĩ Công Tơ',
+'Nguyễn Thị Diễm':'Diễm Điều Khoản',
+'Trương Y Linh':'Linh Chuẩn Giá',
+'Lê Thị Mỹ Tiên':'Cô Tiên Giữ Của',
+'Chiêm Tú Hằng':'Chị Hằng Hóa Đơn',
+'Lâm Thị Tuyết Hồng':'Hồng Tính Nhẩm',
+'Nguyễn Thị Xuân Huế':'Huế Lịch Xuân',
+'Nguyễn Thanh Trung':'Trung Bàn Phím',
+'Huỳnh Nguyễn Phương Anh':'Phương Anh Đủ Món',
+'Lê Anh Phát':'Phát Công Tơ',
+'Nguyễn Anh Dũng':'Anh Cả Leo Thang',
+'Nguyễn Phương Giang':'Giang Dây Đẹp',
+'Chiêm Linh Hải':'Hải Xe Đỏ',
+'Trần Xuân Trịnh':'Trịnh Chắc Tay',
+'Sầm Kiến Tường':'Tường An Toàn',
+'Lê Tuấn Kiệt':'Kiệt Tách Tách',
+'Ngũ Gia Lộc':'Lộc Đầu Năm',
+'Trần Quốc Cường':'Cường Đầy Vạch',
+'Lê Chí Tâm':'Tâm Ngay Ngắn',
+'Đỗ Hữu Quyền':'Quyền Có Hết',
+'Phan Tuấn Hường':'Hường Dịu Giọng',
+'Trần Bửu Linh':'Linh Đồng Hồ',
+'Trần Thành Long':'Long Thân Thiện',
+'Lê Tấn Phong':'Phong Gió Mát',
+'Nguyễn Trường Trinh':'Trinh Bóng Sáng'};
 const GOALS=[['An toàn là số một','Không tai nạn lao động. Ai đi làm cũng về nhà nguyên vẹn.'],['Khách hàng hài lòng hơn','Trả lời nhanh hơn, giải thích dễ hiểu hơn, hẹn đâu đúng đó.'],['Tổn thất thấp hơn','Kiểm tra sớm, đo xa phủ kín, kWh không đi lạc.'],['Hóa đơn đúng, thu nợ gọn','Không sai sót, thêm nhiều khách thanh toán không tiền mặt.'],['Hiện trường số hóa','Biên bản điện tử thay giấy, dữ liệu về ngay trong ngày.'],['Đồng đội khỏe và vui','Kèm nhau học nghề mới, chia nhau việc khó.']];
 </script>
 <script>
@@ -264,13 +310,12 @@ function sprite(p,f=0){
   // tóc sau
   if(fem){if(h==0)B(18,14,28,30,hr,4);if(h==1)E(32,6,7,6,hr);if(h==2){E(47,24,5,9,hr);R(44,15,4,3,RD)}if(h==3)B(18,14,28,21,hr,5);if(h==4){E(18,30,4,9,hr);E(46,30,4,9,hr);R(16,25,4,2,Y);R(44,25,4,2,Y)}}
   // chân
-  const vy=n==42,ad=vy?'#ff6fb0':'#0aa2ee',PK='#ff4f9a';
-  const bow=(x,y,s=1)=>{E(x-3*s,y,3*s,2.6*s,PK);E(x+3*s,y,3*s,2.6*s,PK);E(x,y,1.5*s,1.5*s,'#ffd0e6')};
+  const vy=n==42,ad=vy?'#ff6fb0':'#0aa2ee';
   const lu=f==3?4:0,ru=f==4?4:0;
   if(aodai){B(25,52,6,9-lu,W);B(33,52,6,9-ru,W);B(24,60-lu,7,3,RD);B(33,60-ru,7,3,RD)}
   else{const bt=field?'#8a4a26':INK;B(24,50,7,10-lu,pt);B(33,50,7,10-ru,pt);B(23,59-lu,8,4,bt);B(33,59-ru,8,4,bt)}
   // thân
-  if(aodai){B(22,37,20,20,ad,3);R(31,41,2,15,hi(ad));R(25,51,2,2,Y);R(36,48,2,2,Y);R(28,54,2,2,Y);R(35,54,2,2,Y);if(vy){R(30,41,4,15,ad);[[-3.5,-3,3],[.5,-3,3],[-4,-2,8],[-4,-1,8],[-4,0,8],[-3,1,6],[-2,2,4],[-1,3,2]].forEach(([X,V,w])=>{R(31.5+X-.5,46+V-.5,w+1,2,'#fff')});[[-3.5,-3,3],[.5,-3,3],[-4,-2,8],[-4,-1,8],[-4,0,8],[-3,1,6],[-2,2,4],[-1,3,2]].forEach(([X,V,w])=>R(31.5+X,46+V,w,1,'#f0184f'));R(28.5,44,1.5,1.5,'#ffd0de');for(const X of[25,36]){R(X,54,1,1,'#fff');R(X+1.5,54,1,1,'#fff');R(X+.5,55,1.5,1,'#fff')}R(28,37,8,1.5,'#fff')}}
+  if(aodai){B(22,37,20,20,ad,3);R(31,41,2,15,hi(ad));R(25,51,2,2,Y);R(36,48,2,2,Y);R(28,54,2,2,Y);R(35,54,2,2,Y);if(vy){R(30,41,4,15,ad);[[-3.5,-3,3],[.5,-3,3],[-4,-2,8],[-4,-1,8],[-4,0,8],[-3,1,6],[-2,2,4],[-1,3,2]].forEach(([X,V,w])=>{R(31.5+X-.5,46+V-.5,w+1,2,'#fff')});[[-3.5,-3,3],[.5,-3,3],[-4,-2,8],[-4,-1,8],[-4,0,8],[-3,1,6],[-2,2,4],[-1,3,2]].forEach(([X,V,w])=>R(31.5+X,46+V,w,1,'#f0184f'));R(28.5,44,1.5,1.5,'#ffd0de');R(28,37,8,1.5,'#fff')}}
   else{B(21,37,22,16,sh,3);
    if(field){R(21,45,22,2,'#f6ff6a');R(26,38,2,14,'#f6ff6a');R(36,38,2,14,'#f6ff6a');R(21,51,22,2,'#6d3d22');R(30,51,4,2,Y)}
    else if(n<4||!fem){R(28,37,3,3,'#fff');R(33,37,3,3,'#fff');if(!fem){R(31,39,2,3,[RD,BL,'#a8481c'][n%3]);R(30,41,4,8,[RD,BL,'#a8481c'][n%3])}R(21,51,22,2,INK)}
@@ -290,11 +335,10 @@ function sprite(p,f=0){
   // mắt
   if(ag&&f!=2&&f!=7){for(const e of[25,36]){R(e-.5,21.5,5,1,INK);R(e,22,4,4.5,INK);R(e+.5,24,3,2,ag==2?'#5a4030':'#7a4a2a');R(e+.5,22.5,1.5,1.5,'#fff');if(fem)R(e<30?e-1.5:e+4.5,21,1,1,INK)}}
   else if(f==7){for(const e of[24,35]){R(e,24,5,1,INK);R(e,25,1,1,INK);R(e+4,25,1,1,INK)}}else if(f==2){R(24,25,5,1,INK);R(35,25,5,1,INK)}else for(const e of[25,36]){R(e+.5,20.5,3,7,INK);R(e,21,4,6,INK);R(e+.5,24,3,2.5,'#3f6fd8');R(e+1,25.5,2,1,'#8fc4ff');R(e+.5,21.5,1.5,2,'#fff');R(e+2.5,24.5,1,1,'#fff');if(fem)R(e-(e<30?1:-4),21,1,2,INK)}
-  if(vy&&![2,7].includes(f))for(const e of[24,35]){R(e,20,5.5,8,INK);R(e+.5,19.5,4.5,9,INK);R(e+.5,23.5,4.5,4.5,'#a8508a');R(e+1,25.5,3.5,2,'#ff9ccf');R(e+.5,20.5,2.5,3,'#fff');R(e+3.5,24.5,1.5,1.5,'#fff');R(e+1,27,1,.5,'#fff');const o=e<30?e-1.5:e+5.5;R(o,19.5,1.5,1,INK);R(o,21.5,1,1,INK)}
-  R(24,vy?17:18,5,1,hr);R(35,vy?17:18,5,1,hr);R(31.5,26,1.5,1,lo(sk,.22));
+    R(24,18,5,1,hr);R(35,18,5,1,hr);R(31.5,26,1.5,1,lo(sk,.22));
   if(ag<2){const bl=ag?lo(sk,.06):'#ff9c8c';if(!ag){E(23,28.8,2.3,1.4,bl);E(41,28.8,2.3,1.4,bl)}else if(fem){R(21.5,28.5,3,1,'#ffb0a0');R(39.5,28.5,3,1,'#ffb0a0')}}
   if(ag==2){const w=lo(sk,.2);R(20.5,23,2,.5,w);R(20.5,25,2,.5,w);R(41.5,23,2,.5,w);R(41.5,25,2,.5,w);L(27,28.5,25.5,31.5,w,.5);L(37,28.5,38.5,31.5,w,.5)}
-  if(f==7||f==8){B(28.5,29,7,5,'#a01840',2);R(29.5,29.5,5,1.2,'#fff');R(30,32,4,1.2,'#ff7a90')}else if(vy){R(29,29,1,1,INK);R(30,30,2,1,INK);R(32,29,1,1,INK);R(33,30,2,1,INK);R(35,29,1,1,INK);R(31,31,3,1.5,'#ff6a8a')}else if(n%3==0){R(29,30,6,1,INK);R(30,31,4,2,'#c2352b');R(30,31,4,1,'#fff')}else if(n%3==1){R(28,29,1,1,INK);R(29,30,6,1,INK);R(35,29,1,1,INK)}else{R(29,29,6,1,INK);R(29,30,6,2,'#fff');R(30,32,4,1,INK)}
+  if(f==7||f==8){B(28.5,29,7,5,'#a01840',2);R(29.5,29.5,5,1.2,'#fff');R(30,32,4,1.2,'#ff7a90')}else if(n%3==0){R(29,30,6,1,INK);R(30,31,4,2,'#c2352b');R(30,31,4,1,'#fff')}else if(n%3==1){R(28,29,1,1,INK);R(29,30,6,1,INK);R(35,29,1,1,INK)}else{R(29,29,6,1,INK);R(29,30,6,2,'#fff');R(30,32,4,1,INK)}
   // tóc trước / mũ
   const cap=(b)=>{const d=1/K;for(let y=7.5;y<b;y+=d)for(let X=17;X<47;X+=d){const u=(X+d/2-32)/14.6,v=(y+d/2-22)/14.2;if(u*u+v*v<=1){const l=u*.6+v*.8;R(X,y,d,d,l<-.72&&l>-.86?hi(hr,.42):l<-.55?hi(hr,.16):hr)}}};
   if(field){cap(18);R(18,17,3,6,hr);R(43,17,3,6,hr);const m=HELM[n%5];E(32,12,15,11,m);c.getContext('2d').clearRect(0,16,64,0);
@@ -306,8 +350,7 @@ function sprite(p,f=0){
     if(fem){[()=>{R(20,14,11,4,hr);R(33,14,11,3,hr)},()=>{R(20,14,24,2,hr);R(20,15,7,4,hr);R(37,15,7,4,hr);R(29,11,6,2,RD)},()=>{R(20,14,17,4,hr);R(20,18,3,3,hr)},()=>{R(20,14,24,4,hr);R(22,16,2,2,hi(hr));R(30,16,2,2,hi(hr))},()=>{R(20,14,11,3,hr);R(33,14,11,3,hr);R(20,17,4,3,hr);R(40,17,4,3,hr)}][h]()}
     else{[()=>{R(20,14,24,3,hr)},()=>{R(20,14,16,4,hr);R(36,14,8,2,hr);R(24,10,8,1,hi(hr))},()=>{for(let i=0;i<6;i++)R(20+i*4,14,3,2+(i%2)*2,hr);for(let i=0;i<5;i++)L(22+i*5,9,20+i*5,5,hr,3)},()=>{B(20,5,24,8,hr,3);R(24,14,16,2,hr)},()=>{R(28,14,16,4,hr);R(20,14,8,2,hr)}][h]()}
     if(n==1){B(17,6,30,8,W,3);R(17,12,30,4,INK);R(29,8,6,5,Y);R(19,16,26,2,INK)} // mũ thuyền trưởng
-    if(vy){bow(17,24,.9);bow(47,24,.9);bow(41,10,1.3);for(const X of[22,41]){R(X-1,28,1,1,'#fff');R(X+2,29,1,1,'#fff')}}
-    if(n==5){R(41,13,4,3,RD);R(42,12,2,5,Y)}
+    if(n==5||n==42){R(41,13,4,3,RD);R(42,12,2,5,Y)}
     if(n==2||n==12){L(17,20,17,28,D,2);B(16,20,5,8,D,1);B(43,20,5,8,D,1);R(24,6,16,2,D);R(20,8,5,2,D);R(39,8,5,2,D);R(18,10,2,11,D);R(44,10,2,11,D);R(18,28,2,3,D);R(20,31,6,2,D)}
     if(n==18){for(let y=0;y<10;y++)R(32-y*1.1,y,y*2.2+1,1,y>6?Y:'#3b5fa8');R(16,10,32,3,'#2f4d8c')}}
   if(ag==2){const g1='#98a0b4',g2='#737b92';if(n==26||n==24){R(27.5,28.2,9,1.8,g1);R(26.5,29,2,1.6,g1);R(35.5,29,2,1.6,g1);R(28,29.6,8,.5,g2)}R(18,18,2.5,7,g1);R(43.5,18,2.5,7,g1);R(24,19.2,5.5,1.2,g2);R(35,19.2,5.5,1.2,g2)}
@@ -438,7 +481,7 @@ function draw(){
   if(o.k=='one'&&A.length){const a=A.find(z=>z.main);if(a&&!a.hide)for(let k=0;k<5;k++){const u=(t+k*9)%30;if(u<5){const X=a.x+(a.f<0?-52:18)+(k*13+(t/30|0)*7)%36,Yy=a.y-58+(k*17)%40,z=u==2?2:1;q.R(X-z,Yy,z*2+1,1,'#fffbe0');q.R(X,Yy-z,1,z*2+1,'#fffbe0')}}}
   if(o.k=='charge'){const f=Math.round(pw/100*8);for(let k=0;k<f;k++)bolt(q,cx+Math.cos(T*1.6+k*Math.PI*2/f)*38-3,gy-34+Math.sin(T*1.6+k*Math.PI*2/f)*28,k%2?Y:'#fff6b0');I(prop('batt'),cx+16,gy-50)}
   arcs.forEach(z=>zig(q,...z.p,z.w));
-  for(const z of parts){if(z.k=='smoke'){const u=1-z.l/z.m,R0=z.r*(.6+u*1.3);puff(q,z.x,z.y,R0,u)}else if(z.k=='heart')heart(q,z.x,z.y,z.r,z.c);else if(z.k=='note'){q.R(z.x,z.y,2,6,z.c);q.R(z.x,z.y,4,1.5,z.c);q.R(z.x-2,z.y+5,4,2.5,z.c)}else{const w=(z.l>8?2:1)*(z.fw?Math.max(1,4/S):1);q.R(z.x,z.y,w,w,z.c)}}
+  for(const z of parts){if(z.k=='smoke'){const u=1-z.l/z.m,R0=z.r*(.6+u*1.3);puff(q,z.x,z.y,R0,u)}else if(z.k=='note'){q.R(z.x,z.y,2,6,z.c);q.R(z.x,z.y,4,1.5,z.c);q.R(z.x-2,z.y+5,4,2.5,z.c)}else{const w=(z.l>8?2:1)*(z.fw?Math.max(1,4/S):1);q.R(z.x,z.y,w,w,z.c)}}
 }
 const sh=(q,x,y,r)=>{q.R(x-r,y-1,r*2,2,'#1a235855');q.R(x-r+3,y-2,r*2-6,4,'#1a235855')};
 function boom(x,y,n=46){x=x??vw*(.12+Math.random()*.76);y=y??gy*(.18+Math.random()*.25);const c=[['#ffd23f','#fff6b0'],['#ff6b4a','#ffd0a0'],['#7fe0f0','#fff'],['#ff9ac0','#fff']][Math.random()*4|0];for(let k=0;k<n;k++){const a=k/n*6.283,v=1+Math.random()*2.2;parts.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v-.6,l:12+Math.random()*12,c:c[k%2]})}}
@@ -451,15 +494,16 @@ let A=[],arcs=[],T=0,dir=0,combo=0,lastTap=-9;
 const rn=(a,b)=>a+Math.random()*(b-a),pk=a=>a[Math.random()*a.length|0];
 const CHAT=[['Ca này tính sao?','Chốt luôn!'],['Đủ hồ sơ chưa?','Đủ rồi nha!'],['Trưa nay ăn gì?','Cơm tấm đi!'],['Ai đi hiện trường?','Có mặt!'],['Mai họp mấy giờ?','Bảy rưỡi nhé!'],['Cần chi viện không?','Tới liền!'],['Kiểm tra lại chưa?','Hai lần rồi!'],['Xong việc chưa?','Xong từ sáng!'],['Mưa rồi, sao đây?','Áo mưa có sẵn!'],['Trà đá không?','Đi liền!']];
 const SHOUT={dance:['Quẩy lên!','Nhạc đâu!','Lắc nào!'],smoke:['Bốc khói rồi!','Làm hăng quá!','Nóng máy!'],zap:['Đầy năng lượng!','Có điện!','Xẹt xẹt!'],spin:['Xoay nè!','Chóng mặt!'],run:['Tới liền!','Chạy đây!']};
-const nick=p=>{const m=p[1].match(/^(.*?)( \(.*\))?$/);return m[1].split(' ').slice(-2).join(' ')+(m[2]||'')};
-const say=(a,s,t=1.5)=>{a.say=s;a.st=t};
+const say=(a,s,t=1.5)=>{if(a.big&&a.st>0)return;a.big=0;a.say=s;a.st=t};
+// bấm trúng ai thì lộ biệt danh người đó
+const reveal=a=>{a.big=0;say(a,NICK[a.p[1]],2.6);a.big=1;spark(a.x,a.y-56,22);blip([784,988,1175])};
 function actor(id,x,y,o={}){return{id,p:by[id],x,y,hx:x,hy:y,f:1,e:[1,.7,.42][AGE[id]||0],q:[],h:0,d:0,zap:0,smoke:0,...o}}
 function cast(o){
   A=o.k=='one'?[actor(o.p[0],cx-9,gy+1,{main:1})]:crowd(o).map(([id,x,y])=>actor(id,x,y));
   dir=o.k=='start'?1:2.2;
   if(still)return;
   // chạy vào sân khấu từ hai bên
-  A.forEach((a,k)=>{const L=o.k=='one'||a.hx<cx;a.x=L?-36-rn(0,20):(o.k=='goal'?a.hx:vw+36+rn(0,20));if(o.k=='charge')a.x=-36;a.d=o.k=='one'?0:rn(0,A.length>13?.7:.5);a.q=[{k:'run',x:a.hx,y:a.hy,v:Math.max(110,vw*.75)},{k:'jump'}];if(a.id==42&&a.main)a.q.push({k:'talk',s:'Em chào cả nhà!',d:1.6})});
+  A.forEach((a,k)=>{const L=o.k=='one'||a.hx<cx;a.x=L?-36-rn(0,20):(o.k=='goal'?a.hx:vw+36+rn(0,20));if(o.k=='charge')a.x=-36;a.d=o.k=='one'?0:rn(0,A.length>13?.7:.5);a.q=[{k:'run',x:a.hx,y:a.hy,v:Math.max(110,vw*.75)},{k:'jump'}];});
 }
 const busy=a=>a.q.length>0||a.d>0;
 function smokeAt(x,y,r=4){parts.push({k:'smoke',x,y,a:rn(-.35,.35),b:rn(-1.5,-.8),r,l:rn(9,15),m:15})}
@@ -475,7 +519,7 @@ function step1(dt){
   arcs=arcs.filter(z=>(z.l-=dt)>0);
   for(const a of A){
     if(a.d>0){a.d-=dt;continue}
-    if(a.st>0&&(a.st-=dt)<=0)a.say=null;
+    if(a.st>0&&(a.st-=dt)<=0){a.say=null;a.big=0}
     a.pose=null;a.sx=1;a.ox=0;const c=a.q[0];
     if(c){c.t=(c.t||0)+dt;
       if(c.k=='run'){const dx=c.x-a.x,dy=(c.y??a.y)-a.y,D=Math.hypot(dx,dy),v=(c.v||95)*dt*a.e;if(Math.abs(dx)>1)a.f=dx<0?-1:1;a.pose=(c.t*11*(.35+a.e*.65)|0)%2?3:4;a.h=Math.abs(Math.sin(c.t*17*(.35+a.e*.65)))*3*a.e*a.e;if(a.e>.5&&Math.random()<dt*9*a.e)dust(a.x-a.f*8,a.y-1);if(D<=v){a.x=c.x;a.y=c.y??a.y;a.h=0;a.f=1;a.q.shift()}else{a.x+=dx/D*v;a.y+=dy/D*v}}
@@ -491,7 +535,6 @@ function step1(dt){
     if(a.smoke>0){a.smoke-=dt;a.ox=Math.sin(T*70)*(a.e<.5?.3:1);a.pose??=a.e<.5?0:8;if(Math.random()<dt*22)smokeAt(a.x+rn(-9,9),a.y-52-a.h,rn(2.5,5))}
     if(a.zap>0){a.zap-=dt;a.pose=a.e<.5?5:7;if(Math.random()<dt*20){const s=pk([-1,1]),r=rn(20,30);arc(a.x+s*r,a.y-a.h-rn(8,58),a.x+s*rn(6,13),a.y-a.h-rn(15,50),1.5,.1)}if(Math.random()<dt*7)spark(a.x+rn(-14,14),a.y-rn(15,55),3)}
   }
-  if(!still)for(const a of A)if(a.id==42&&a.d<=0&&Math.random()<dt*(a.main?2.2:.7))hearts(a,1);
   A=A.filter(a=>!a.gone);
   if(still||(dir-=dt)>0)return;
   // đạo diễn: tự nghĩ trò khi rảnh
@@ -531,13 +574,10 @@ function pair(a,b){if(a.x>b.x)[a,b]=[b,a];const c=pk(CHAT),m=(a.hx+b.hx)/2,y=Mat
 function meet(a){const mates=P[i].t.p.filter(p=>p!=a.p),g0=actor(pk(mates)[0],-38,gy+2),c=pk(CHAT),gx=Math.max(17,a.hx-26);a.hide=1;
   g0.q=[{k:'run',x:gx,v:100},{k:'talk',s:c[0],d:1.5},{k:'wait',d:1.4},{k:'jump',h:8},{k:'run',x:-40,v:110},{k:'fn',f:z=>z.gone=1}];
   a.q.push({k:'run',x:gx+42,v:60},{k:'wait',d:1.35},{k:'talk',s:c[1],d:1.4},{k:'jump',h:8},{k:'run',x:a.hx,v:60},{k:'fn',f:z=>z.hide=0});A.push(g0)}
-const heart=(q,x,y,e,c)=>{[[-2.5,-2,2],[.5,-2,2],[-3,-1,6],[-3,0,6],[-2,1,4],[-1,2,2]].forEach(([X,V,w])=>q.R(x+X*e,y+V*e,w*e,e,c));q.R(x-2*e,y-e,e,e,'#ffffff')};
-const hearts=(a,n)=>{for(let k=0;k<n;k++)parts.push({k:'heart',x:a.x+pk([-1,1])*rn(21,34),y:a.y-a.h-rn(22,60),a:rn(-.3,.3),b:rn(-1.3,-.6),r:pk([1,1,1.5]),l:rn(12,20),c:pk(['#ff4f9a','#ff86bd','#ff3b5c'])})};
-const VY=['Dạ, em nghe!','Dạ, có em!','Hihi!','Để em làm cho!','Em chào cả nhà!'];
 const ELD=['Từ từ mà chắc!','An toàn trước đã!','Để anh chỉ cho!','Nghề dạy nghề!','Làm kỹ cho chắc!'],MID=['Đâu vào đó hết!','Yên tâm nhé!','Kiểm tra kỹ rồi!','Cứ bình tĩnh!'];
 function perform(a,k,quiet){
   if(a.e<1&&k=='spin'||a.e<.5&&k=='run')k='dance';
-  if(!quiet)say(a,pk(a.id==42?VY:a.e<.5?ELD:a.e<1&&Math.random()<.6?MID:SHOUT[k]),1.3);if(a.id==42)hearts(a,9);
+  if(!quiet)say(a,pk(a.e<.5?ELD:a.e<1&&Math.random()<.6?MID:SHOUT[k]),1.3);
   if(k=='dance')a.q.push({k:'dance',d:2.6});
   if(k=='smoke'){a.smoke=1.7;for(let n=0;n<6;n++)smokeAt(a.x+rn(-10,10),a.y-50,rn(3,6));fx('smoke')}
   if(k=='zap'){a.zap=1.1;a.q.push({k:'jump',h:18},{k:'jump',h:10});arc(a.x+rn(-22,22),0,a.x,a.y-60,3,.3);spark(a.x,a.y-58,14);fx('zap')}
@@ -557,8 +597,8 @@ function tap(x,y){el=0;const a=[...A].sort((b,c)=>c.y-b.y).find(b=>b.d<=0&&Math.
   combo=T-lastTap<.9?combo+1:1;lastTap=T;
   if(combo>=7){combo=0;for(let n=0;n<4;n++)boom();A.forEach((z,n)=>{if(P[i].k=='one'&&A.length>1)return;reset(z);z.q.push({k:'wait',d:(n%7)*.05},{k:z.e<1?'jump':'spin'},{k:'dance',d:3},{k:'run',x:z.hx,y:z.hy})});if(A[0])say(a||A[0],'Bùng nổ!',2);blip([523,659,784,1047]);return}
   if(a){const chat=P[i].k=='one'&&A.length>1;const back=chat?0:reset(a),ks=['smoke','zap','dance','spin','run'];a.n=(a.n??(Math.random()*5|0))+1;const k=ks[a.n%5];
-    if(chat){a.smoke=1;fx('smoke');return}
-    perform(a,k);if(P[i].k!='one')say(a,nick(a.p),1.7);if(back||k=='spin')a.q.push({k:'run',x:a.hx,y:a.hy});return}
+    reveal(a);if(chat){spark(a.x,a.y-40,10);return}
+    perform(a,k,1);if(back||k=='spin')a.q.push({k:'run',x:a.hx,y:a.hy});return}
   // bấm chỗ trống: sét đánh xuống, người gần nhất chạy tới xem
   y=Math.min(y,gy);arc(x+rn(-14,14),0,x,y,3,.28);spark(x,y,16);for(let n=0;n<5;n++)smokeAt(x+rn(-5,5),y,rn(2,5));fx('zap');
   const lx=P[i].k=='goal'&&innerWidth>=760?vw*.46:vw;
@@ -571,8 +611,8 @@ function drawActor(q,a){
 }
 // bong bóng lời thoại (chữ thật nên luôn sắc nét)
 const pool=[];
-function says(){const l=A.filter(a=>a.say&&a.d<=0).slice(0,8),W0=innerWidth,put=[];while(pool.length<l.length){const b=document.createElement('b');$('say').append(b);pool.push(b)}
-  pool.forEach((b,n)=>{const a=l[n];if(!a){if(b.style.display!='none')b.style.display='none';return}b.style.display='';if(b.textContent!=a.say)b.textContent=a.say;const w=b.offsetWidth,x=Math.max(8,Math.min(W0-w-8,a.x*S-w/2)),y=Math.max(76,(a.y-a.h-66)*S-34);if(put.some(z=>x<z[0]+z[2]+8&&z[0]<x+w+8&&Math.abs(z[1]-y)<40)){b.style.transform='translate(-999px,0)';return}put.push([x,y,w]);b.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`})}
+function says(){const l=A.filter(a=>a.say&&a.d<=0).sort((a,b)=>(b.big||0)-(a.big||0)).slice(0,8),W0=innerWidth,put=[];while(pool.length<l.length){const b=document.createElement('b');$('say').append(b);pool.push(b)}
+  pool.forEach((b,n)=>{const a=l[n];if(!a){if(b.style.display!='none')b.style.display='none';return}b.style.display='';if(b.textContent!=a.say)b.textContent=a.say;b.classList.toggle('nick',!!a.big);const w=b.offsetWidth,x=Math.max(16,Math.min(W0-w-16,a.x*S-w/2)),y=Math.max(a.big?86:76,(a.y-(a.big?0:a.h)-66)*S-(a.big?48:34));if(put.some(z=>x<z[0]+z[2]+8&&z[0]<x+w+8&&Math.abs(z[1]-y)<40)){b.style.transform='translate(-999px,0)';return}put.push([x,y,w]);b.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`})}
 let nb;
 function fx(k){if(!snd||!ac)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=nb.getChannelData(0);for(let n=0;n<d.length;n++)d[n]=Math.random()*2-1}
   const t=ac.currentTime,b=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();b.buffer=nb;f.type=k=='zap'?'highpass':'lowpass';f.frequency.value=k=='zap'?2600:700;v.gain.setValueAtTime(k=='zap'?.12:.2,t);v.gain.exponentialRampToValueAtTime(.001,t+(k=='zap'?.22:.45));b.connect(f).connect(v).connect(mg);b.start(t);b.stop(t+.48);if(k=='boom'){f.frequency.value=420}if(k=='zap')tone(180,t,.16,.07,'sawtooth')}
